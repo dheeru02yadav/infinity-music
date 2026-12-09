@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INFINITY — phone preview</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: #FFF8E1; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #342E1B; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  #stage { display: flex; flex-direction: column; align-items: center; gap: 18px; transform-origin: 50% 50%; }
+  #bar { display: flex; align-items: center; gap: 10px; }
+  .dev { height: 38px; padding: 0 18px; border-radius: 999px; border: 2.5px solid #342E1B; background: #fff; color: #342E1B; font: 700 14px system-ui, sans-serif; cursor: pointer; }
+  .dev.on { background: #342E1B; color: #FFF8E1; }
+  #reload { width: 44px; height: 44px; border-radius: 999px; border: 2.5px solid #342E1B; background: #fff; display: grid; place-items: center; cursor: pointer; margin-left: 6px; }
+  #reload svg { width: 20px; height: 20px; }
+  #phone { position: relative; background: #1E1B12; padding: 12px; border-radius: 56px; box-shadow: 0 50px 100px rgba(52,46,27,.25); }
+  #phone::before, #phone::after, #phone i { content: ""; position: absolute; background: #1E1B12; border-radius: 4px; }
+  #phone::before { left: -4px; top: 150px; width: 5px; height: 60px; }
+  #phone::after { left: -4px; top: 225px; width: 5px; height: 60px; }
+  #phone i { right: -4px; top: 190px; width: 5px; height: 90px; }
+  #screen { position: relative; border-radius: 44px; overflow: hidden; background: #fff; }
+  iframe { display: block; border: 0; }
+  #cut { position: absolute; left: 50%; transform: translateX(-50%); background: #000; pointer-events: none; z-index: 2; }
+  #cut.island { top: 11px; width: 120px; height: 34px; border-radius: 999px; }
+  #cut.hole { top: 12px; width: 12px; height: 12px; border-radius: 50%; }
+  #note { font-size: 13px; color: rgba(52,46,27,.6); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bar">
+    <button class="dev" data-d="iphone">iPhone 15</button>
+    <button class="dev" data-d="pixel">Pixel 7</button>
+    <button class="dev" data-d="small">Small Android</button>
+    <button id="reload" aria-label="Reload"><svg viewBox="0 0 24 24" fill="none" stroke="#342E1B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+  </div>
+  <div id="phone"><i></i><div id="screen"><div id="cut"></div><iframe id="app" title="INFINITY" allow="autoplay; clipboard-write; web-share"></iframe></div></div>
+  <div id="note">Drag with the mouse to swipe · Click to tap</div>
+</div>
+<script>
+(function () {
+  var DEV = {
+    iphone: { w: 393, h: 852, cut: 'island', sat: 54, sab: 24 },
+    pixel: { w: 412, h: 915, cut: 'hole', sat: 32, sab: 16 },
+    small: { w: 360, h: 780, cut: 'hole', sat: 28, sab: 12 }
+  };
+  var cur = 'iphone', frame = document.getElementById('app'), stage = document.getElementById('stage');
+  try { var saved = localStorage.getItem('infinityPreviewDevice'); if (DEV[saved]) cur = saved; } catch (e) {}
+  function hash() { try { var h = frame.contentWindow.location.hash; if (h && h.length > 1) return h; } catch (e) {} return ''; }
+  function load(keepHash) {
+    var d = DEV[cur], h = keepHash ? hash() : '';
+    frame.style.width = d.w + 'px'; frame.style.height = d.h + 'px';
+    document.getElementById('cut').className = d.cut;
+    frame.src = 'index.html?preview=1&sat=' + d.sat + '&sab=' + d.sab + h;
+    document.querySelectorAll('.dev').forEach(function (b) { b.classList.toggle('on', b.dataset.d === cur); });
+    fit();
+  }
+  function fit() {
+    stage.style.transform = 'none';
+    var mh = stage.offsetHeight;
+    var s = Math.min(1, (innerHeight - 40) / mh, (innerWidth - 40) / stage.offsetWidth);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  document.querySelectorAll('.dev').forEach(function (b) {
+    b.addEventListener('click', function () { cur = b.dataset.d; try { localStorage.setItem('infinityPreviewDevice', cur); } catch (e) {} load(true); });
+  });
+  document.getElementById('reload').addEventListener('click', function () { load(true); });
+  addEventListener('resize', fit);
+  load(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- INFINITY — endless instrumental music, generated live on your phone. Single self-contained file.
+     Font: Rubik (Hubert & Fischer), SIL Open Font License 1.1, embedded as base64. All audio is synthesised with Web Audio; all art is drawn live on canvas. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#FFF8E1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src blob:">
+<title>INFINITY</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFE695'/%3E%3Cpath d='M32 32c-5-6-9-9-13-9a9 9 0 0 0 0 18c4 0 8-3 13-9s9-9 13-9a9 9 0 0 1 0 18c-4 0-8-3-13-9z' fill='none' stroke='%23342E1B' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="feed" aria-label="Track feed"></div>
+
+  <div id="chrome">
+    <div id="bubble-fade"></div>
+    <div id="bubbles" role="tablist" aria-label="Genres"></div>
+    <div id="rail">
+      <div id="rail-marker"></div>
+      <button class="tab" data-tab="liked" aria-label="Liked tracks">Liked</button>
+      <button class="tab" data-tab="genre" aria-label="Browse by genre">By genre</button>
+      <button class="tab" data-tab="foryou" aria-label="For you feed">For you</button>
+    </div>
+    <div id="wave-block">
+      <div class="wave-layer" id="wave-y"></div>
+      <div class="wave-layer" id="wave-k"></div>
+      <div id="player-row">
+        <button id="time" aria-label="Elapsed time">00:00</button>
+        <div id="waveform" aria-label="Seek"></div>
+        <button id="btn-prev" class="ctl" aria-label="Previous track"></button>
+        <button id="btn-play" class="round" aria-label="Pause"></button>
+        <button id="btn-next" class="ctl" aria-label="Next track"></button>
+      </div>
+      <nav id="nav"></nav>
+    </div>
+  </div>
+
+  <div id="imm-ui">
+    <button id="imm-close" class="round sm" aria-label="Close full view"></button>
+    <div id="imm-title"></div>
+    <button id="imm-play" class="round" aria-label="Pause"></button>
+  </div>
+
+  <div id="hint" aria-hidden="true">Swipe up for a new track <span class="chev"></span></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="sheet-backdrop"></div>
+  <div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheet-body"></div></div>
+
+  <div id="welcome" role="button" aria-label="Tap to start">
+    <div class="w-ring"></div>
+    <svg class="w-splash" aria-hidden="true"></svg>
+    <div class="w-vinyl"><div class="w-sheen"></div><div class="w-inner"></div><div class="w-label"></div></div>
+    <div class="w-tag"><span class="ico-note"></span>Music app</div>
+    <h1 class="w-head">Hi, <span class="emoji">👊</span><br>Welcome<br>to INFINITY</h1>
+    <p class="w-small">Endless instrumental music, made live on your phone. Works offline.</p>
+    <div class="w-cta">Just tap <b>Play</b></div>
+    <div class="w-play round big" aria-hidden="true"></div>
+  </div>
+
+  <div id="rotate"><div class="r-vinyl"></div><p>Rotate your phone</p></div>
+</div>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

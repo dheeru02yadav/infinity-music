@@ -1,0 +1,22 @@
+{
+ "fontsOK": true,
+ "swipes": [
+  "1:ambient-9qm52s:blobs canv=3 voices=12",
+  "2:band-v06gxb:stage canv=3 voices=22",
+  "3:synthwave-q02mhm:blaster canv=3 voices=15",
+  "4:pop-mx2a6e:blobs canv=3 voices=16",
+  "5:chip-l7c6t8:racer canv=3 voices=58",
+  "6:desi-d14vky:mandala canv=3 voices=14",
+  "7:band-oh58ve:stage canv=3 voices=13"
+ ],
+ "vinylSpins": true,
+ "perf": {
+  "avg": 0.96,
+  "p95": 2.2,
+  "frames": 240,
+  "lowTier": false,
+  "scene": "stage"
+ },
+ "flowErrors": [],
+ "network": []
+}

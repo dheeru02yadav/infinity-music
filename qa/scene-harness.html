@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>scene harness</title>
+<style>html,body{margin:0;background:#222;color:#eee;font:12px monospace}canvas{display:block}</style></head>
+<body>
+<!-- Usage: scene-harness.html?file=07-scenes-abstract.js&id=galaxy&cat=pop&w=300&h=300&t=12
+     Loads 00-util.js + the given scene fragment, runs the scene with a synthesised f (100 bpm pulses,
+     chorus from t=6s), advancing to time t (fixed 60 fps steps), then keeps animating live.
+     window.__ready = true once rendered to t.  window.__err collects errors. -->
+<canvas id="c"></canvas>
+<script>window.IM = {}; window.__err = []; window.addEventListener('error', function (e) { window.__err.push(String(e.message)); });</script>
+<script src="../src/js/00-util.js"></script>
+<script>
+var Q = new URLSearchParams(location.search);
+var s = document.createElement('script');
+s.src = '../src/js/' + (Q.get('file') || '07-scenes-abstract.js');
+s.onload = start; document.body.appendChild(s);
+var PALS = {
+  gym: ['#050505','#1A0000','#FF1A1A','#FFFFFF','#FF6A00'], pop: ['#1B0B3A','#3A0CA3','#FF4D9D','#FFD23F','#4CC9F0'],
+  rock: ['#0B0B0D','#2A0A0A','#FF3B1F','#F5E6C8','#FFB000'], band: ['#140A04','#3B1D0A','#F2B544','#E4572E','#FFF1D0'],
+  deep: ['#020B14','#06283D','#1FB6FF','#7AE7C7','#C0FDFF'], sad: ['#070A12','#16213E','#5C7AEA','#A9B8D9','#E8ECF5'],
+  lofi: ['#1A1423','#3D314A','#F4A261','#E9C46A','#B8A1D9'], synthwave: ['#0D0221','#2D0B5A','#FF2A6D','#05D9E8','#F9C80E'],
+  ambient: ['#02111B','#0B3142','#5BC0BE','#9EE493','#E0FBFC'], desi: ['#1A0514','#5A0F2E','#FF9933','#E4007C','#FFD700'],
+  trap: ['#000000','#12001F','#B5179E','#F72585','#E0E0E0'], chip: ['#0F0F23','#24245C','#3FA9F5','#3DDC84','#FFE14D']
+};
+function start() {
+  var id = Q.get('id') || 'galaxy', cat = Q.get('cat') || 'pop';
+  var W = +(Q.get('w') || 300), H = +(Q.get('h') || 300), T = +(Q.get('t') || 3);
+  var dpr = 1;
+  var cv = document.getElementById('c'); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  var ctx = cv.getContext('2d');
+  var sc = IM.scenes[id];
+  if (!sc) { window.__err.push('no scene ' + id); window.__ready = true; return; }
+  var pal = sc.kind === 'sigma' ? IM.SIGMA_PAL : PALS[cat];
+  var song = { id: cat + '-test01', cat: cat, seed: 'test01', title: 'Test Track', bpm: 100, line: 'Silence is the loudest flex.',
+    sections: [{ name: 'intro', startBar: 0, bars: 4 }, { name: 'verse', startBar: 4, bars: 8 }, { name: 'chorus', startBar: 8, bars: 8 }],
+    totalBars: 16, sub: cat === 'band' ? 'swing' : null };
+  var rng = IM.makeRng(song.id).fork('visual');
+  var st = sc.init(W, H, rng, pal, song);
+  var spec = new Uint8Array(64), wave = new Uint8Array(256);
+  var f = { t: 0, dt: 1 / 60, w: W, h: H, u: Math.min(W, H), bass: 0, mid: 0, high: 0, level: 0, kick: 0, snare: 0, beat: 0, beatPhase: 0,
+    bar: 0, section: 'intro', energy: 0.35, spectrum: spec, wave: wave, events: [], playing: true, lowTier: false, cat: cat, chorus: false, dpr: dpr };
+  var lastBeat = -1, prevSec = 'intro';
+  function step(dt) {
+    f.dt = dt; f.t += dt;
+    var bp = f.t * 100 / 60; f.beat = Math.floor(bp); f.beatPhase = bp - f.beat; f.bar = Math.floor(f.beat / 4);
+    f.section = f.t < 2.4 ? 'intro' : f.t < 6 ? 'verse' : 'chorus'; f.chorus = f.section === 'chorus';
+    f.energy = f.chorus ? 1 : f.section === 'verse' ? 0.6 : 0.35;
+    f.events = [];
+    if (f.section !== prevSec) { f.events.push({ type: 'section', name: f.section }); prevSec = f.section; }
+    if (f.beat !== lastBeat) {
+      lastBeat = f.beat;
+      f.events.push({ type: 'kick', vel: 1 }); f.kick = 1;
+      if (f.beat % 2 === 1) { f.events.push({ type: 'snare', vel: 0.9 }); f.snare = 1; }
+      var m = 60 + ((f.beat * 7) % 24);
+      f.events.push({ type: 'lead', vel: 0.8, midi: m });
+      if (f.beat % 4 === 0) f.events.push({ type: 'chord', vel: 0.7, midi: 48, notes: [48, 52, 55, 59] });
+      f.events.push({ type: f.beat % 2 ? 'dhollo' : 'dholhi', vel: 0.9 });
+      if (f.beat % 2 === 0) f.events.push({ type: 'tabla', vel: 0.7 });
+      if (f.beat % 4 === 2) f.events.push({ type: 'stab', vel: 0.9, midi: 70 });
+      if (f.beat % 3 === 0) f.events.push({ type: 'bell', vel: 0.8, midi: 84 });
+    }
+    f.kick *= Math.exp(-dt / 0.12); f.snare *= Math.exp(-dt / 0.12);
+    var pulse = Math.pow(1 - f.beatPhase, 3);
+    f.bass = 0.35 + 0.6 * pulse * f.energy; f.mid = 0.4 + 0.3 * Math.sin(f.t * 1.3) * 0.5 + 0.2 * f.energy;
+    f.high = 0.3 + 0.3 * Math.abs(Math.sin(f.t * 3.1)); f.level = (f.bass + f.mid + f.high) / 3;
+    for (var i = 0; i < 64; i++) spec[i] = Math.max(0, Math.min(255, 255 * (0.9 - i / 80) * (0.5 + 0.5 * Math.sin(f.t * 3 + i * 0.4)) * (0.6 + 0.4 * pulse)));
+    for (var j = 0; j < 256; j++) wave[j] = 128 + 90 * f.level * Math.sin(j / 256 * Math.PI * 8 + f.t * 6) * Math.sin(j / 256 * Math.PI);
+  }
+  function frame() { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; sc.draw(ctx, st, f); }
+  try {
+    var n = Math.round(T * 60);
+    for (var k = 0; k < n; k++) { step(1 / 60); if (k % 3 === 0 || k > n - 4) frame(); }
+  } catch (e) { window.__err.push(String(e && e.stack || e)); }
+  window.__ready = true;
+  var last = performance.now();
+  function loop(now) { var dt = Math.min(0.05, (now - last) / 1000); last = now; try { step(dt); frame(); } catch (e) { window.__err.push(String(e)); return; } requestAnimationFrame(loop); }
+  if (Q.get('live')) requestAnimationFrame(loop);
+}
+</script>
+</body></html>

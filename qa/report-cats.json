@@ -1,0 +1,174 @@
+{
+ "cats": {
+  "gym": {
+   "errs": [],
+   "stats": {
+    "voices": 16,
+    "nodesCreated": 160,
+    "nodesEnded": 144,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 50,
+    "active": 0,
+    "scene": "radial",
+    "song": "gym-lbn57h"
+   }
+  },
+  "pop": {
+   "errs": [],
+   "stats": {
+    "voices": 21,
+    "nodesCreated": 83,
+    "nodesEnded": 62,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 40,
+    "active": 0,
+    "scene": "kaleido",
+    "song": "pop-aek2b6"
+   }
+  },
+  "rock": {
+   "errs": [],
+   "stats": {
+    "voices": 6,
+    "nodesCreated": 69,
+    "nodesEnded": 63,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 30,
+    "active": 0,
+    "scene": "racer",
+    "song": "rock-4f2xfk"
+   }
+  },
+  "band": {
+   "errs": [],
+   "stats": {
+    "voices": 14,
+    "nodesCreated": 94,
+    "nodesEnded": 80,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 14,
+    "active": 0,
+    "scene": "blobs",
+    "song": "band-bbwfph"
+   }
+  },
+  "deep": {
+   "errs": [],
+   "stats": {
+    "voices": 13,
+    "nodesCreated": 61,
+    "nodesEnded": 48,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 40,
+    "active": 0,
+    "scene": "walker",
+    "song": "deep-citrkd"
+   }
+  },
+  "sad": {
+   "errs": [],
+   "stats": {
+    "voices": 17,
+    "nodesCreated": 41,
+    "nodesEnded": 24,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 40,
+    "active": 0,
+    "scene": "galaxy",
+    "song": "sad-yvb596"
+   }
+  },
+  "lofi": {
+   "errs": [],
+   "stats": {
+    "voices": 12,
+    "nodesCreated": 73,
+    "nodesEnded": 61,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 39,
+    "active": 0,
+    "scene": "lofiroom",
+    "song": "lofi-ev88p5"
+   }
+  },
+  "synthwave": {
+   "errs": [],
+   "stats": {
+    "voices": 10,
+    "nodesCreated": 44,
+    "nodesEnded": 34,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 40,
+    "active": 0,
+    "scene": "galaxy",
+    "song": "synthwave-f70vkk"
+   }
+  },
+  "ambient": {
+   "errs": [],
+   "stats": {
+    "voices": 3,
+    "nodesCreated": 5,
+    "nodesEnded": 2,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 28,
+    "active": 0,
+    "scene": "aurora",
+    "song": "ambient-pawmgz"
+   }
+  },
+  "desi": {
+   "errs": [],
+   "stats": {
+    "voices": 28,
+    "nodesCreated": 92,
+    "nodesEnded": 64,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 45,
+    "active": 0,
+    "scene": "mandala",
+    "song": "desi-hmvejl"
+   }
+  },
+  "trap": {
+   "errs": [],
+   "stats": {
+    "voices": 27,
+    "nodesLive": 27,
+    "nodesCreated": 151,
+    "nodesEnded": 124,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 45,
+    "active": 0,
+    "scene": "wolf",
+    "song": "trap-x6c8ki"
+   }
+  },
+  "chip": {
+   "errs": [],
+   "stats": {
+    "voices": 19,
+    "nodesLive": 19,
+    "nodesCreated": 325,
+    "nodesEnded": 306,
+    "cards": 4,
+    "canvases": 2,
+    "particles": 40,
+    "active": 0,
+    "scene": "bricks",
+    "song": "chip-c3ib01"
+   }
+  }
+ }
+}
